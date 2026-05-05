@@ -1,0 +1,34 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build outputs
+**/bin/
+**/obj/
+**/Debug/
+**/Release/
+**/publish/
+
+# Rider / ReSharper
+.idea/
+_ReSharper*/
+*.DotSettings.user
+
+# Test / coverage artifacts
+TestResults/
+*.coverage
+*.coveragexml
+
+# Logs
+*.log
+
+# NuGet local artifacts
+packages/
+*.nupkg
+
+# OS files
+Thumbs.db
+Desktop.ini

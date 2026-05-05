@@ -1,0 +1,180 @@
+<Window x:Class="NekoMeter.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="NekoMeter"
+        Width="348"
+        Height="190"
+        AllowsTransparency="True"
+        Background="Transparent"
+        FontFamily="Yu Gothic UI"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        WindowStartupLocation="Manual"
+        WindowStyle="None">
+    <Border x:Name="RootCard"
+            Margin="10"
+            Padding="16"
+            Background="{StaticResource OverlayCardBrush}"
+            BorderBrush="{StaticResource OverlayBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="22"
+            MouseLeftButtonDown="RootCard_MouseLeftButtonDown"
+            SnapsToDevicePixels="True">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="24"
+                              Opacity="0.45"
+                              ShadowDepth="0"
+                              Color="#FF000000" />
+        </Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="12" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <DockPanel Grid.Row="0"
+                       LastChildFill="False">
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock Foreground="{StaticResource OverlayTextBrush}"
+                               FontSize="15"
+                               FontWeight="SemiBold"
+                               Text="NekoMeter" />
+                    <TextBlock Foreground="{StaticResource OverlaySubtleTextBrush}"
+                               FontSize="11"
+                               Text="猫メーター" />
+                </StackPanel>
+
+                <Button Width="28"
+                        Height="28"
+                        Margin="12,0,0,0"
+                        Padding="0"
+                        Background="#12FFFFFF"
+                        BorderBrush="#28FFFFFF"
+                        BorderThickness="1"
+                        Click="CloseButton_Click"
+                        Cursor="Hand"
+                        DockPanel.Dock="Right"
+                        FontFamily="Segoe UI"
+                        FontSize="16"
+                        Foreground="White"
+                        ToolTip="閉じる">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="14">
+                                <ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center" />
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                    <TextBlock Text="×" />
+                </Button>
+            </DockPanel>
+
+            <StackPanel Grid.Row="2">
+                <Border x:Name="CpuPanel"
+                        Margin="0,0,0,10"
+                        Padding="12"
+                        Background="{StaticResource OverlaySurfaceBrush}"
+                        BorderBrush="{StaticResource OverlaySurfaceBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <TextBlock x:Name="CpuTextBlock"
+                                       Foreground="{StaticResource OverlayTextBrush}"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"
+                                       Text="🐱 CPU --% 計測中" />
+                            <Border Height="6"
+                                    Margin="0,10,0,0"
+                                    Background="#26000000"
+                                    CornerRadius="3">
+                                <Border x:Name="CpuBar"
+                                        Background="#FF6EC1FF"
+                                        CornerRadius="3"
+                                        RenderTransformOrigin="0,0.5">
+                                    <Border.RenderTransform>
+                                        <ScaleTransform x:Name="CpuBarScale" ScaleX="0" />
+                                    </Border.RenderTransform>
+                                </Border>
+                            </Border>
+                        </StackPanel>
+
+                        <Border x:Name="CpuBadge"
+                                Grid.Column="1"
+                                Margin="12,0,0,0"
+                                Padding="10,4"
+                                Background="#3A6EC1FF"
+                                CornerRadius="999"
+                                VerticalAlignment="Top">
+                            <TextBlock x:Name="CpuBadgeText"
+                                       Foreground="White"
+                                       FontSize="12"
+                                       FontWeight="Bold"
+                                       Text="--%" />
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <Border x:Name="MemoryPanel"
+                        Padding="12"
+                        Background="{StaticResource OverlaySurfaceBrush}"
+                        BorderBrush="{StaticResource OverlaySurfaceBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel>
+                            <TextBlock x:Name="MemoryTextBlock"
+                                       Foreground="{StaticResource OverlayTextBrush}"
+                                       FontSize="15"
+                                       FontWeight="SemiBold"
+                                       Text="😺 MEM -- / -- GB --% 取得中" />
+                            <Border Height="6"
+                                    Margin="0,10,0,0"
+                                    Background="#26000000"
+                                    CornerRadius="3">
+                                <Border x:Name="MemoryBar"
+                                        Background="#FF73DCB0"
+                                        CornerRadius="3"
+                                        RenderTransformOrigin="0,0.5">
+                                    <Border.RenderTransform>
+                                        <ScaleTransform x:Name="MemoryBarScale" ScaleX="0" />
+                                    </Border.RenderTransform>
+                                </Border>
+                            </Border>
+                        </StackPanel>
+
+                        <Border x:Name="MemoryBadge"
+                                Grid.Column="1"
+                                Margin="12,0,0,0"
+                                Padding="10,4"
+                                Background="#3A73DCB0"
+                                CornerRadius="999"
+                                VerticalAlignment="Top">
+                            <TextBlock x:Name="MemoryBadgeText"
+                                       Foreground="White"
+                                       FontSize="12"
+                                       FontWeight="Bold"
+                                       Text="--%" />
+                        </Border>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
